@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Post a Job — GlobalHire{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1>Post a new job</h1>
+    <p>Reach global talent in minutes. Fill in the details below to publish your listing.</p>
+  </div>
+</div>
+
+<div class="container" style="max-width:760px; padding-bottom:90px;">
+  <div class="panel">
+    <form method="POST" action="{{ url_for('post_job') }}">
+      <div class="form-group">
+        <label for="title">Job title</label>
+        <input type="text" id="title" name="title" placeholder="e.g. Senior Frontend Engineer" value="{{ form.title or '' }}" required>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="company">Company name</label>
+          <input type="text" id="company" name="company" placeholder="e.g. Acme Inc." value="{{ form.company or '' }}" required>
+        </div>
+        <div class="form-group">
+          <label for="category">Category</label>
+          <input type="text" id="category" name="category" placeholder="e.g. Engineering, Design, Marketing" value="{{ form.category or '' }}">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="location">Location</label>
+          <input type="text" id="location" name="location" placeholder="e.g. Remote, London UK" value="{{ form.location or '' }}">
+        </div>
+        <div class="form-group">
+          <label for="job_type">Job type</label>
+          <select id="job_type" name="job_type">
+            {% for t in job_types %}
+            <option value="{{ t }}" {{ 'selected' if form.job_type == t }}>{{ t }}</option>
+            {% endfor %}
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label for="salary_min">Minimum salary (USD, optional)</label>
+          <input type="number" id="salary_min" name="salary_min" placeholder="e.g. 60000" min="0" value="{{ form.salary_min or '' }}">
+        </div>
+        <div class="form-group">
+          <label for="salary_max">Maximum salary (USD, optional)</label>
+          <input type="number" id="salary_max" name="salary_max" placeholder="e.g. 90000" min="0" value="{{ form.salary_max or '' }}">
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="description">Job description</label>
+        <textarea id="description" name="description" placeholder="Describe the role, responsibilities and requirements..." style="min-height:180px;" required>{{ form.description or '' }}</textarea>
+        <div class="form-hint">Minimum 20 characters.</div>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Publish Job</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Database Connection Error — GlobalHire{% endblock %}
+{% block content %}
+<div class="error-page">
+  <div class="code">500</div>
+  <h1>Database connection error</h1>
+  <p style="max-width:520px;">GlobalHire couldn&rsquo;t connect to MySQL. Please make sure your MySQL server is running and that you&rsquo;ve run the setup script.</p>
+  <div class="card" style="text-align:left; max-width:520px; margin-top:10px;">
+    <p style="margin-bottom:8px; color:var(--text);"><strong>Try this:</strong></p>
+    <p style="margin-bottom:4px;">1. Make sure MySQL is installed and running.</p>
+    <p style="margin-bottom:4px;">2. Run <code>python database/init_db.py</code> from the project root.</p>
+    <p style="margin-bottom:4px;">3. Check your <code>.env</code> credentials match your MySQL setup.</p>
+    {% if error %}<p style="margin-top:14px; color:var(--danger); font-size:0.82rem;">{{ error }}</p>{% endif %}
+  </div>
+  <a href="{{ url_for('home') }}" class="btn btn-primary" style="margin-top:20px;">Back to home</a>
+</div>
+{% endblock %}

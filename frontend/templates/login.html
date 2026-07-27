@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Log in — GlobalHire{% endblock %}
+
+{% block content %}
+<div class="form-page">
+  <div class="auth-card">
+    <h1>Welcome back</h1>
+    <p class="sub">Log in to manage your jobs and applications.</p>
+
+    <form method="POST" action="{{ url_for('login') }}">
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" value="{{ email }}" required autofocus>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Log in</button>
+    </form>
+
+    <p class="form-hint" style="margin-top:18px; text-align:center;">
+      Demo accounts &mdash; Admin: <strong>admin@globalhire.com / admin123</strong><br>
+      User: <strong>sarah@globalhire.com / password123</strong>
+    </p>
+
+    <div class="form-footer-link">
+      Don&rsquo;t have an account? <a href="{{ url_for('signup') }}">Sign up free</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} at {{ job.company }} — GlobalHire{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container job-detail-header">
+    <div class="job-detail-title">
+      <div class="job-logo">{{ job.company[:1] | upper }}</div>
+      <div>
+        <span class="badge {{ 'badge-green' if job.status == 'Open' else 'badge-danger' }}">{{ job.status }}</span>
+        <h1>{{ job.title }}</h1>
+        <p style="margin:0;">{{ job.company }} &middot; {{ job.location }} &middot; Posted by {{ job.poster_name }}</p>
+      </div>
+    </div>
+    <div class="action-row">
+      {% if current_user and current_user.id == job.posted_by %}
+        <a href="{{ url_for('post_job') }}" class="btn btn-ghost btn-sm">Post another</a>
+        <form class="inline-form" method="POST" action="{{ url_for('toggle_job_status', job_id=job.id) }}">
+          <button type="submit" class="btn btn-outline btn-sm">{{ 'Close job' if job.status == 'Open' else 'Reopen job' }}</button>
+        </form>
+        <form class="inline-form" method="POST" action="{{ url_for('delete_job', job_id=job.id) }}" data-confirm="Delete this job posting? This cannot be undone.">
+          <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+        </form>
+      {% elif current_user and current_user.role == 'admin' %}
+        <form class="inline-form" method="POST" action="{{ url_for('delete_job', job_id=job.id) }}" data-confirm="Delete this job posting? This cannot be undone.">
+          <button type="submit" class="btn btn-danger btn-sm">Delete (Admin)</button>
+        </form>
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="job-detail-grid">
+    <div>
+      <div class="panel">
+        <h2 style="font-size:1.1rem;">Job Description</h2>
+        <p style="white-space:pre-line;">{{ job.description }}</p>
+      </div>
+
+      {% if job.status == 'Open' %}
+        {% if not current_user %}
+          <div class="panel">
+            <h2 style="font-size:1.1rem;">Interested in this role?</h2>
+            <p>Log in or create a free account to apply.</p>
+            <div class="hero-actions" style="justify-content:flex-start; margin:0;">
+              <a href="{{ url_for('login', next=request.path) }}" class="btn btn-primary">Log in to apply</a>
+              <a href="{{ url_for('signup') }}" class="btn btn-ghost">Create account</a>
+            </div>
+          </div>
+        {% elif current_user.id == job.posted_by %}
+          <div class="panel">
+            <p style="margin:0;">This is your own job posting &mdash; you can&rsquo;t apply to it.</p>
+          </div>
+        {% elif already_applied %}
+          <div class="panel">
+            <span class="badge badge-green">Application submitted</span>
+            <p style="margin-top:12px;">You&rsquo;ve already applied to this job. Track its status from your <a href="{{ url_for('dashboard') }}" style="color:var(--green); font-weight:600;">dashboard</a>.</p>
+          </div>
+        {% else %}
+          <div class="panel">
+            <h2 style="font-size:1.1rem;">Apply for this job</h2>
+            <form method="POST" action="{{ url_for('apply_job', job_id=job.id) }}">
+              <div class="form-group">
+                <label for="cover_letter">Cover letter</label>
+                <textarea id="cover_letter" name="cover_letter" placeholder="Tell the employer why you're a great fit..."></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary">Submit Application</button>
+            </form>
+          </div>
+        {% endif %}
+      {% else %}
+        <div class="panel">
+          <span class="badge badge-danger">Closed</span>
+          <p style="margin-top:12px;">This position is no longer accepting applications.</p>
+        </div>
+      {% endif %}
+    </div>
+
+    <aside>
+      <div class="panel">
+        <h2 style="font-size:1.05rem;">Job Overview</h2>
+        <div class="info-list">
+          <div class="item"><span class="k">Salary</span><span class="v">{% if job.salary_max %}${{ '{:,}'.format(job.salary_min) }} – ${{ '{:,}'.format(job.salary_max) }}{% else %}Competitive{% endif %}</span></div>
+          <div class="item"><span class="k">Job Type</span><span class="v">{{ job.job_type }}</span></div>
+          <div class="item"><span class="k">Category</span><span class="v">{{ job.category }}</span></div>
+          <div class="item"><span class="k">Location</span><span class="v">{{ job.location }}</span></div>
+          <div class="item"><span class="k">Applicants</span><span class="v">{{ applicant_count }}</span></div>
+          <div class="item"><span class="k">Posted</span><span class="v">{{ job.created_at.strftime('%b %d, %Y') }}</span></div>
+        </div>
+      </div>
+      <div class="panel">
+        <h2 style="font-size:1.05rem;">About the employer</h2>
+        <p style="margin-bottom:4px; font-weight:600; color:var(--text);">{{ job.company }}</p>
+        <p style="margin:0;">Posted by {{ job.poster_name }}</p>
+      </div>
+    </aside>
+  </div>
+</div>
+{% endblock %}

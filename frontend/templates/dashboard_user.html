@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — GlobalHire{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1>Welcome back, {{ current_user.full_name.split(' ')[0] }} 👋</h1>
+    <p>Here&rsquo;s what&rsquo;s happening with your jobs and applications.</p>
+  </div>
+</div>
+
+<div class="container" style="padding-bottom:90px;">
+  <div class="stat-cards">
+    <div class="stat-card">
+      <div class="top-row">
+        <span class="label">Jobs Posted</span>
+        <div class="icon-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+      </div>
+      <div class="value">{{ posted_jobs|length }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="top-row">
+        <span class="label">Applications Sent</span>
+        <div class="icon-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 20v-6M12 14l7-4V6l-7 4-7-4v4l7 4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+      </div>
+      <div class="value">{{ my_applications|length }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="top-row">
+        <span class="label">Total Applicants</span>
+        <div class="icon-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+      </div>
+      <div class="value">{{ posted_jobs | sum(attribute='applicant_count') }}</div>
+    </div>
+    <div class="stat-card">
+      <div class="top-row">
+        <span class="label">Quick Action</span>
+      </div>
+      <a href="{{ url_for('post_job') }}" class="btn btn-primary btn-sm" style="align-self:flex-start;">+ Post a Job</a>
+    </div>
+  </div>
+
+  <div class="panel" data-tabs>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab-target="posted">My Posted Jobs</button>
+      <button class="tab-btn" data-tab-target="applications">My Applications</button>
+    </div>
+
+    <div class="tab-panel active" data-tab="posted">
+      {% if posted_jobs %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Title</th><th>Type</th><th>Status</th><th>Applicants</th><th>Posted</th><th>Actions</th></tr>
+          </thead>
+          <tbody>
+            {% for job in posted_jobs %}
+            <tr>
+              <td><a href="{{ url_for('job_detail', job_id=job.id) }}" style="font-weight:600;">{{ job.title }}</a></td>
+              <td>{{ job.job_type }}</td>
+              <td><span class="badge {{ 'badge-green' if job.status == 'Open' else 'badge-danger' }}">{{ job.status }}</span></td>
+              <td>{{ job.applicant_count }}</td>
+              <td>{{ job.created_at.strftime('%b %d, %Y') }}</td>
+              <td class="action-row">
+                <form class="inline-form" method="POST" action="{{ url_for('toggle_job_status', job_id=job.id) }}">
+                  <button type="submit" class="btn btn-outline btn-sm">{{ 'Close' if job.status == 'Open' else 'Reopen' }}</button>
+                </form>
+                <form class="inline-form" method="POST" action="{{ url_for('delete_job', job_id=job.id) }}" data-confirm="Delete this job posting?">
+                  <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                </form>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <div class="icon">💼</div>
+        <h3>You haven&rsquo;t posted any jobs yet</h3>
+        <p>Reach global talent by publishing your first job listing.</p>
+        <a href="{{ url_for('post_job') }}" class="btn btn-primary">Post a Job</a>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="tab-panel" data-tab="applications">
+      {% if my_applications %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Job</th><th>Company</th><th>Type</th><th>Status</th><th>Applied On</th></tr>
+          </thead>
+          <tbody>
+            {% for app in my_applications %}
+            <tr>
+              <td><a href="{{ url_for('job_detail', job_id=app.job_id) }}" style="font-weight:600;">{{ app.title }}</a></td>
+              <td>{{ app.company }}</td>
+              <td>{{ app.job_type }}</td>
+              <td>
+                <span class="badge
+                  {% if app.status == 'Accepted' %}badge-green
+                  {% elif app.status == 'Rejected' %}badge-danger
+                  {% elif app.status == 'Reviewed' %}badge-info
+                  {% else %}badge-warning{% endif %}">{{ app.status }}</span>
+              </td>
+              <td>{{ app.applied_at.strftime('%b %d, %Y') }}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <div class="icon">📄</div>
+        <h3>No applications yet</h3>
+        <p>Browse open roles and apply to your first job.</p>
+        <a href="{{ url_for('jobs') }}" class="btn btn-primary">Find Jobs</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

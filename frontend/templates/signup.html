@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Sign up — GlobalHire{% endblock %}
+
+{% block content %}
+<div class="form-page">
+  <div class="auth-card" style="max-width:480px;">
+    <h1>Create your account</h1>
+    <p class="sub">Join GlobalHire to post jobs or start applying &mdash; free forever.</p>
+
+    <form method="POST" action="{{ url_for('signup') }}">
+      <div class="form-group">
+        <label for="full_name">Full name</label>
+        <input type="text" id="full_name" name="full_name" placeholder="Jane Doe" value="{{ form.full_name or '' }}" required autofocus>
+      </div>
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" value="{{ form.email or '' }}" required>
+      </div>
+      <div class="form-group">
+        <label for="company_name">Company name <span style="color:var(--text-faint); font-weight:400;">(optional, if you plan to hire)</span></label>
+        <input type="text" id="company_name" name="company_name" placeholder="Acme Inc." value="{{ form.company_name or '' }}">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="At least 6 characters" required>
+        </div>
+        <div class="form-group">
+          <label for="confirm_password">Confirm password</label>
+          <input type="password" id="confirm_password" name="confirm_password" placeholder="Repeat password" required>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">Create account</button>
+    </form>
+
+    <div class="form-footer-link">
+      Already have an account? <a href="{{ url_for('login') }}">Log in</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

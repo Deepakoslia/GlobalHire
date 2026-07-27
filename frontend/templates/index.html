@@ -1,0 +1,266 @@
+{% extends "base.html" %}
+{% block title %}GlobalHire — Hire Global Talent, Anywhere{% endblock %}
+
+{% block content %}
+
+<section class="hero">
+  <div class="container hero-inner">
+    <span class="hero-badge"><span class="dot"></span> Now live &mdash; hire in 150+ countries</span>
+    <h1>Hire the world&rsquo;s best talent, <span class="accent">without borders.</span></h1>
+    <p class="lead">GlobalHire is the modern platform to post jobs, discover talent, and manage your entire hiring pipeline &mdash; all in one clean, fast dashboard.</p>
+    <div class="hero-actions">
+      <a href="{{ url_for('jobs') }}" class="btn btn-primary">Browse Jobs</a>
+      <a href="{{ url_for('post_job') if current_user else url_for('signup') }}" class="btn btn-ghost">Post a Job Free</a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="num">{{ stats.open_roles }}+</div>
+        <div class="label">Open Roles</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">{{ stats.companies }}+</div>
+        <div class="label">Companies</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">{{ stats.members }}+</div>
+        <div class="label">Members</div>
+      </div>
+      <div class="hero-stat">
+        <div class="num">{{ stats.applications }}+</div>
+        <div class="label">Applications Sent</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="home-dashboard">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Platform Insights</span>
+        <h2>Hiring analytics at a glance</h2>
+      </div>
+      {% if current_user and current_user.role == 'admin' %}
+      <a href="{{ url_for('admin_dashboard') }}" class="btn btn-primary">Admin Dashboard</a>
+      {% endif %}
+    </div>
+
+    <div class="chart-grid reveal">
+      <div class="panel chart-panel">
+        <div class="panel-head"><h2>Platform Growth</h2><span class="badge badge-green">Live</span></div>
+        <div class="chart-wrap">
+          <canvas id="barChart" aria-label="Platform metrics bar chart"></canvas>
+        </div>
+      </div>
+
+      <div class="panel chart-panel">
+        <div class="panel-head"><h2>Application Status</h2><span class="badge badge-lime">{{ stats.applications }} total</span></div>
+        <div class="donut-layout">
+          <div class="chart-wrap chart-wrap-donut">
+            <canvas id="donutChart" aria-label="Application status donut chart"></canvas>
+            <div class="donut-center">
+              <span class="donut-num">{{ stats.applications }}</span>
+              <span class="donut-label">Apps</span>
+            </div>
+          </div>
+          <ul class="chart-legend" id="donutLegend"></ul>
+        </div>
+      </div>
+
+      <div class="panel chart-panel chart-panel-wide">
+        <div class="panel-head"><h2>Hiring Activity</h2><span class="badge badge-muted">Overview</span></div>
+        <div class="chart-wrap">
+          <canvas id="lineChart" aria-label="Hiring activity line chart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Why GlobalHire</span>
+        <h2>Everything you need to hire globally</h2>
+      </div>
+      <p style="max-width:380px;">A single platform for job seekers and companies to connect, apply, and manage hiring &mdash; fast.</p>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card feature-card reveal">
+        <div class="icon-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Global Job Board</h3>
+        <p>Search thousands of full-time, remote, contract and internship roles filtered by category and location.</p>
+      </div>
+      <div class="card feature-card reveal">
+        <div class="icon-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 20v-6M12 14l7-4V6l-7 4-7-4v4l7 4z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>One-Click Applications</h3>
+        <p>Apply to any job with a saved profile and cover letter &mdash; track every application status live.</p>
+      </div>
+      <div class="card feature-card reveal">
+        <div class="icon-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <h3>Post Jobs in Seconds</h3>
+        <p>Publish a role with salary range, type and location, then manage every applicant from your dashboard.</p>
+      </div>
+      <div class="card feature-card reveal">
+        <div class="icon-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.6"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6" stroke="currentColor" stroke-width="1.6"/></svg>
+        </div>
+        <h3>Rich Profiles</h3>
+        <p>Showcase your skills, bio and company details so the right people find you first.</p>
+      </div>
+      <div class="card feature-card reveal">
+        <div class="icon-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 6.6L21 9l-5 4.4L17.5 21 12 17.3 6.5 21 8 13.4 3 9l6.6-.4L12 2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Admin Oversight</h3>
+        <p>Platform admins get full visibility into users, jobs and applications from a dedicated control center.</p>
+      </div>
+      <div class="card feature-card reveal">
+        <div class="icon-badge">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>
+        </div>
+        <h3>Secure by Design</h3>
+        <p>Hashed passwords, session-based auth, and role-based access keep your data protected.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">How it works</span>
+        <h2>Get hired &mdash; or hire &mdash; in 3 steps</h2>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <div class="step-num">01</div>
+        <h3>Create your free account</h3>
+        <p>Sign up as a job seeker or a company in under a minute &mdash; no credit card required.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">02</div>
+        <h3>Post or browse roles</h3>
+        <p>Publish a job in seconds, or search and filter thousands of open global positions.</p>
+      </div>
+      <div class="step reveal">
+        <div class="step-num">03</div>
+        <h3>Apply &amp; manage</h3>
+        <p>Track every application and candidate from one simple, real-time dashboard.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% if jobs %}
+<section>
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Fresh Opportunities</span>
+        <h2>Latest jobs on GlobalHire</h2>
+      </div>
+      <a href="{{ url_for('jobs') }}" class="btn btn-outline">View all jobs</a>
+    </div>
+    <div class="grid grid-3">
+      {% for job in jobs %}
+      <a href="{{ url_for('job_detail', job_id=job.id) }}" class="job-card reveal">
+        <div class="job-card-top">
+          <div class="job-logo">{{ job.company[:1] | upper }}</div>
+          <span class="badge badge-green">{{ job.job_type }}</span>
+        </div>
+        <div>
+          <h3>{{ job.title }}</h3>
+          <div class="job-company">{{ job.company }} &middot; {{ job.location }}</div>
+        </div>
+        <div class="job-meta">
+          <span class="badge badge-muted">{{ job.category }}</span>
+        </div>
+        <div class="job-card-footer">
+          <span class="job-salary">
+            {% if job.salary_max %}${{ '{:,}'.format(job.salary_min) }} &ndash; ${{ '{:,}'.format(job.salary_max) }}{% else %}Competitive{% endif %}
+          </span>
+          <span class="btn btn-sm btn-ghost">Details →</span>
+        </div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+<section style="background:var(--bg-alt);">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Loved by teams</span>
+        <h2>What our community says</h2>
+      </div>
+    </div>
+    <div class="grid grid-3">
+      <div class="card testimonial reveal">
+        <p class="quote">&ldquo;GlobalHire helped us fill three engineering roles in under two weeks. The dashboard is a dream.&rdquo;</p>
+        <div class="person">
+          <span class="avatar">S</span>
+          <div>
+            <div class="name">Sarah Johnson</div>
+            <div class="role">Engineering Manager, NovaTech</div>
+          </div>
+        </div>
+      </div>
+      <div class="card testimonial reveal">
+        <p class="quote">&ldquo;I applied to a remote role on a Monday and had an interview by Wednesday. Incredibly smooth.&rdquo;</p>
+        <div class="person">
+          <span class="avatar">M</span>
+          <div>
+            <div class="name">Michael Chen</div>
+            <div class="role">Full-Stack Developer</div>
+          </div>
+        </div>
+      </div>
+      <div class="card testimonial reveal">
+        <p class="quote">&ldquo;Posting jobs and tracking applicants finally feels modern instead of clunky.&rdquo;</p>
+        <div class="person">
+          <span class="avatar">J</span>
+          <div>
+            <div class="name">James Wilson</div>
+            <div class="role">Talent Lead, BrightWorks</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="cta-banner reveal">
+      <div>
+        <h2>Ready to build your global team?</h2>
+        <p>Join GlobalHire today and post your first job in less than five minutes &mdash; completely free.</p>
+      </div>
+      <div class="hero-actions" style="margin:0;">
+        <a href="{{ url_for('signup') }}" class="btn btn-lime">Get Started Free</a>
+        <a href="{{ url_for('jobs') }}" class="btn btn-ghost">Explore Jobs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="homeChartData">{{ chart_data | tojson }}</script>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}

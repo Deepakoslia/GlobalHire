@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}About Us — GlobalHire{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1>About GlobalHire</h1>
+    <p>We&rsquo;re building the modern way to hire and get hired — anywhere in the world.</p>
+  </div>
+</div>
+
+<div class="container" style="padding-bottom:90px;">
+  <div class="grid grid-2" style="align-items:center; margin-bottom:50px;">
+    <div class="reveal">
+      <span class="eyebrow">Our Mission</span>
+      <h2>Making global hiring simple, fast, and human</h2>
+      <p>GlobalHire was founded to remove the friction from international hiring. Whether you&rsquo;re a startup scaling globally or a professional seeking remote opportunities, we give you the tools to connect — without borders.</p>
+      <p>From company onboarding to role assignment and applicant tracking, every feature is designed with a clean, modern experience inspired by the best SaaS platforms in the world.</p>
+    </div>
+    <div class="stat-cards reveal" style="margin:0;">
+      <div class="stat-card"><div class="label">Companies</div><div class="value">{{ stats.companies }}</div></div>
+      <div class="stat-card"><div class="label">Members</div><div class="value">{{ stats.members }}</div></div>
+      <div class="stat-card"><div class="label">Open Roles</div><div class="value">{{ stats.open_roles }}</div></div>
+      <div class="stat-card"><div class="label">Applications</div><div class="value">{{ stats.applications }}</div></div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <h3>Founded on simplicity</h3>
+      <p>No bloated enterprise software — just the hiring tools teams actually need.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <h3>Built for everyone</h3>
+      <p>Job seekers, recruiters, hiring managers, and admins — all in one platform.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <h3>Growing globally</h3>
+      <p>Trusted by companies and professionals across the US, UK, India, and beyond.</p>
+    </div>
+  </div>
+</div>
+{% endblock %}

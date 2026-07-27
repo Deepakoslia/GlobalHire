@@ -1,0 +1,10 @@
+HTTP/1.1 302 FOUND
+Server: Werkzeug/3.0.3 Python/3.14.6
+Date: Tue, 07 Jul 2026 05:16:24 GMT
+Content-Type: text/html; charset=utf-8
+Content-Length: 199
+Location: /admin
+Vary: Cookie
+Set-Cookie: session=.eJwly7EKwjAQBuBXif98CK6ZHAq6OTqUEq7pFUMvjeTMVPruYl0_-DaEWdleYvD9BveB72EtRjED4SkaSxY3clzIdSJvXk4Y9oEgmZPCg6ec1utNy8h6T1XOsWQQ5qYaVs4Cj_9zD9PEINSiPz0iCM2khjTBX_YvM6wvDg.akyLqA.74hK-sFfbfwCdZexWsg2vCrUHpQ; HttpOnly; Path=/
+Connection: close
+

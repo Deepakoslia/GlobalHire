@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Find Jobs — GlobalHire{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="container">
+    <h1>Find your next role</h1>
+    <p>{{ jobs|length }} open position{{ 's' if jobs|length != 1 else '' }} waiting for you across the globe.</p>
+  </div>
+</div>
+
+<div class="container">
+  <form class="filters-bar" method="GET" action="{{ url_for('jobs') }}">
+    <input class="search-field" type="text" name="q" placeholder="Search by title, company, keyword..." value="{{ filters.q }}">
+    <select name="category">
+      <option value="">All Categories</option>
+      {% for c in categories %}
+      <option value="{{ c }}" {{ 'selected' if filters.category == c }}>{{ c }}</option>
+      {% endfor %}
+    </select>
+    <select name="location">
+      <option value="">All Locations</option>
+      {% for l in locations %}
+      <option value="{{ l }}" {{ 'selected' if filters.location == l }}>{{ l }}</option>
+      {% endfor %}
+    </select>
+    <select name="job_type">
+      <option value="">All Types</option>
+      {% for t in job_types %}
+      <option value="{{ t }}" {{ 'selected' if filters.job_type == t }}>{{ t }}</option>
+      {% endfor %}
+    </select>
+    <button type="submit" class="btn btn-primary">Search</button>
+    {% if filters.q or filters.category or filters.location or filters.job_type %}
+    <a href="{{ url_for('jobs') }}" class="btn btn-ghost">Clear</a>
+    {% endif %}
+  </form>
+
+  {% if jobs %}
+  <div class="grid grid-3">
+    {% for job in jobs %}
+    <a href="{{ url_for('job_detail', job_id=job.id) }}" class="job-card reveal">
+      <div class="job-card-top">
+        <div class="job-logo">{{ job.company[:1] | upper }}</div>
+        {% if job.id in applied_job_ids %}
+          <span class="badge badge-info">Applied</span>
+        {% else %}
+          <span class="badge badge-green">{{ job.job_type }}</span>
+        {% endif %}
+      </div>
+      <div>
+        <h3>{{ job.title }}</h3>
+        <div class="job-company">{{ job.company }} &middot; {{ job.location }}</div>
+      </div>
+      <p class="job-desc">{{ job.description[:110] }}{% if job.description|length > 110 %}…{% endif %}</p>
+      <div class="job-meta">
+        <span class="badge badge-muted">{{ job.category }}</span>
+        {% if job.id in applied_job_ids %}<span class="badge badge-green">{{ job.job_type }}</span>{% endif %}
+      </div>
+      <div class="job-card-footer">
+        <span class="job-salary">
+          {% if job.salary_max %}${{ '{:,}'.format(job.salary_min) }} &ndash; ${{ '{:,}'.format(job.salary_max) }}{% else %}Competitive{% endif %}
+        </span>
+        <span class="btn btn-sm btn-ghost">Details →</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div class="icon">🔍</div>
+    <h3>No jobs match your search</h3>
+    <p>Try adjusting your filters or search terms.</p>
+    <a href="{{ url_for('jobs') }}" class="btn btn-outline">Reset filters</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
